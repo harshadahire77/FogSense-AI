@@ -67,3 +67,5 @@ Thumbs.db
 
 
 *.backup-*
+
+backend/data/synthetic_delays.csv

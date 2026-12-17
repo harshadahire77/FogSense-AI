@@ -12,6 +12,7 @@ from app.routes.alternatives import router as alternatives_router
 from app.routes.journeys import router as journeys_router
 from app.routes.monitoring import router as monitoring_router
 from app.routes.notifications import router as notifications_router
+from app.routes.prediction import router as prediction_router
 from app.routes.risk import router as risk_router
 from app.routes.trains import router as trains_router
 from app.routes.weather import router as weather_router
@@ -268,3 +269,10 @@ if settings.DATABASE_MODE == "sqlite":
 # ==================================================
 
 app.include_router(weather_router)
+
+
+# ==================================================
+# MACHINE LEARNING INTELLIGENCE
+# ==================================================
+
+app.include_router(prediction_router)
