@@ -6,7 +6,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.database.sqlite import database_health, initialize_database
 from app.routes.alternatives import router as alternatives_router
+from app.routes.journeys import router as journeys_router
 from app.routes.risk import router as risk_router
 from app.routes.trains import router as trains_router
 
@@ -37,6 +39,13 @@ async def lifespan(app: FastAPI):
     logger.info("Database Mode: %s", settings.DATABASE_MODE)
 
     if settings.DATABASE_MODE == "sqlite":
+        initialize_database()
+
+        if not database_health():
+            raise RuntimeError("Database initialization failed.")
+
+        logger.info("SQLite database initialized successfully")
+
         settings.database_file.parent.mkdir(
             parents=True,
             exist_ok=True,
@@ -174,30 +183,51 @@ def project_info():
 # RAILWAY ROUTES
 # ==================================================
 
-app.include_router(trains_router)
 
 # ==================================================
 # RISK INTELLIGENCE ROUTES
 # ==================================================
 
-app.include_router(risk_router)
 
 # ==================================================
 # RAILWAY ROUTES
 # ==================================================
 
-app.include_router(trains_router)
-
 
 # ==================================================
 # RISK INTELLIGENCE ROUTES
 # ==================================================
-
-app.include_router(risk_router)
 
 
 # ==================================================
 # ALTERNATIVE RECOMMENDATION ROUTES
 # ==================================================
 
+
+if settings.DATABASE_MODE == "sqlite":
+    settings.database_file.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+
+@app.get("/api/database/health", tags=["System"])
+def database_status():
+    connected = database_health() if settings.DATABASE_MODE == "sqlite" else False
+
+    return {
+        "success": connected,
+        "database": settings.DATABASE_MODE,
+        "connected": connected,
+        "status": "connected" if connected else "unavailable",
+    }
+
+
+# API ROUTERS
+
+app.include_router(trains_router)
+app.include_router(risk_router)
 app.include_router(alternatives_router)
+
+if settings.DATABASE_MODE == "sqlite":
+    app.include_router(journeys_router)
