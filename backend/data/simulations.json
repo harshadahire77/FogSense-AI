@@ -1,0 +1,50 @@
+{
+  "FS101": {
+    "delay_minutes": 25,
+    "last_update_minutes": 3,
+    "status": "DELAYED",
+    "visibility_meters": 300
+  },
+  "FS102": {
+    "delay_minutes": 0,
+    "last_update_minutes": 2,
+    "status": "ON_TIME",
+    "visibility_meters": 800
+  },
+  "FS103": {
+    "delay_minutes": 10,
+    "last_update_minutes": 5,
+    "status": "DELAYED",
+    "visibility_meters": 650
+  },
+  "FS104": {
+    "delay_minutes": 0,
+    "last_update_minutes": 1,
+    "status": "ON_TIME",
+    "visibility_meters": 1000
+  },
+  "FS105": {
+    "delay_minutes": 45,
+    "last_update_minutes": 25,
+    "status": "DELAYED",
+    "visibility_meters": 150
+  },
+  "FS106": {
+    "delay_minutes": 15,
+    "last_update_minutes": 8,
+    "status": "DELAYED",
+    "visibility_meters": 400
+  },
+  "FS107": {
+    "delay_minutes": 0,
+    "last_update_minutes": 4,
+    "status": "ON_TIME",
+    "visibility_meters": 1200
+  },
+  "FS108": {
+    "delay_minutes": 0,
+    "last_update_minutes": 40,
+    "status": "UNKNOWN",
+    "visibility_meters": 200
+  }
+}

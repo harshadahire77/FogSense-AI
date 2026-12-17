@@ -1,0 +1,13 @@
+station_code,station_name,city,state,latitude,longitude,platforms
+PUNE,Pune Junction,Pune,Maharashtra,18.5286,73.8743,6
+CSMT,Mumbai CSMT,Mumbai,Maharashtra,18.9398,72.8355,18
+KYN,Kalyan Junction,Kalyan,Maharashtra,19.2362,73.1305,8
+NK,Nashik Road,Nashik,Maharashtra,19.9489,73.8416,4
+MMR,Manmad Junction,Manmad,Maharashtra,20.2500,74.4333,6
+BSL,Bhusaval Junction,Bhusaval,Maharashtra,21.0455,75.7889,8
+NGP,Nagpur Junction,Nagpur,Maharashtra,21.1520,79.0880,8
+BPL,Bhopal Junction,Bhopal,Madhya Pradesh,23.2670,77.4130,6
+NDLS,New Delhi,Delhi,Delhi,28.6430,77.2190,16
+ADI,Ahmedabad Junction,Ahmedabad,Gujarat,23.0250,72.6010,12
+ST,Surat,Surat,Gujarat,21.2040,72.8400,4
+JP,Jaipur Junction,Jaipur,Rajasthan,26.9190,75.7870,7
