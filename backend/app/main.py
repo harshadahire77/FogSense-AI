@@ -1,5 +1,6 @@
+import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from datetime import UTC, datetime
 
 from fastapi import FastAPI
@@ -9,8 +10,13 @@ from app.config import settings
 from app.database.sqlite import database_health, initialize_database
 from app.routes.alternatives import router as alternatives_router
 from app.routes.journeys import router as journeys_router
+from app.routes.monitoring import router as monitoring_router
+from app.routes.notifications import router as notifications_router
 from app.routes.risk import router as risk_router
 from app.routes.trains import router as trains_router
+from app.routes.weather import router as weather_router
+from app.services.monitoring_service import monitoring_worker
+from app.services.notification_service import initialize_notification_database
 
 # ==================================================
 # LOGGING
@@ -31,36 +37,51 @@ logger = logging.getLogger("fogsense")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting FogSense AI")
+    logger.info("Starting FogSense AI Backend")
 
-    logger.info("Version: %s", settings.APP_VERSION)
-    logger.info("Environment: %s", settings.APP_ENV)
-    logger.info("Railway Mode: %s", settings.RAILWAY_MODE)
-    logger.info("Database Mode: %s", settings.DATABASE_MODE)
+    monitoring_task = None
 
     if settings.DATABASE_MODE == "sqlite":
         initialize_database()
 
         if not database_health():
-            raise RuntimeError("Database initialization failed.")
+            raise RuntimeError("SQLite database initialization failed.")
 
         logger.info("SQLite database initialized successfully")
 
-        settings.database_file.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+        initialize_notification_database()
+
+        logger.info("Notification database initialized successfully")
+
+        if settings.MONITORING_ENABLED:
+            monitoring_task = asyncio.create_task(
+                monitoring_worker(),
+                name="fogsense-monitoring",
+            )
+
+            logger.info(
+                "Monitoring interval: %s minutes",
+                settings.MONITOR_INTERVAL_MINUTES,
+            )
+
+    app.state.monitoring_task = monitoring_task
 
     logger.info("FogSense AI backend started successfully")
 
-    yield
+    try:
+        yield
 
-    logger.info("FogSense AI backend stopped")
+    finally:
+        if monitoring_task is not None:
+            monitoring_task.cancel()
 
+            with suppress(asyncio.CancelledError):
+                await monitoring_task
 
-# ==================================================
-# FASTAPI INITIALIZATION
-# ==================================================
+        app.state.monitoring_task = None
+
+        logger.info("FogSense AI backend stopped")
+
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -231,3 +252,19 @@ app.include_router(alternatives_router)
 
 if settings.DATABASE_MODE == "sqlite":
     app.include_router(journeys_router)
+
+
+# ==================================================
+# PHASE 09 - MONITORING AND NOTIFICATIONS
+# ==================================================
+
+if settings.DATABASE_MODE == "sqlite":
+    app.include_router(monitoring_router)
+    app.include_router(notifications_router)
+
+
+# ==================================================
+# WEATHER INTELLIGENCE ROUTES
+# ==================================================
+
+app.include_router(weather_router)
