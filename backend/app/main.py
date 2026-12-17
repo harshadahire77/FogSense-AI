@@ -6,9 +6,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.routes.alternatives import router as alternatives_router
 from app.routes.risk import router as risk_router
 from app.routes.trains import router as trains_router
-from app.routes.alternatives import router as alternatives_router
 
 # ==================================================
 # LOGGING
