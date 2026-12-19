@@ -1,0 +1,433 @@
+.risk-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--text-primary, #172033);
+}
+
+.risk-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 20px;
+  background: var(--card-bg, #ffffff);
+}
+
+.risk-eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.risk-hero h1 {
+  margin: 12px 0;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.risk-hero p,
+.risk-section-heading p,
+.risk-traveller-options > p {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.risk-hero-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 22px;
+  background: #e8efff;
+  color: #315de8;
+  font-size: 45px;
+}
+
+.risk-panel,
+.risk-results {
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 20px;
+  background: var(--card-bg, #ffffff);
+  box-shadow: 0 5px 24px rgba(15, 23, 42, 0.035);
+}
+
+.risk-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.risk-section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 22px;
+  letter-spacing: -0.4px;
+}
+
+.risk-step-badge {
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.risk-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.risk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.risk-field > span {
+  color: var(--text-primary, #334155);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.risk-field input,
+.risk-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 13px;
+  border: 1px solid var(--border-color, #dbe2ea);
+  border-radius: 10px;
+  outline: none;
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #172033);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.risk-field input:focus,
+.risk-field select:focus {
+  border-color: #496cf0;
+  box-shadow: 0 0 0 3px rgba(73, 108, 240, 0.12);
+}
+
+.risk-field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.risk-field small {
+  color: #b45309;
+  font-size: 12px;
+}
+
+.risk-traveller-options {
+  padding-top: 24px;
+  margin-top: 26px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.risk-traveller-options h3,
+.risk-message-card h3,
+.risk-journey-card h3,
+.risk-recommendation-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.risk-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.risk-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  color: var(--text-primary, #334155);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.risk-checkboxes input {
+  width: 16px;
+  height: 16px;
+  accent-color: #496cf0;
+}
+
+.risk-analyze-button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 20px;
+  margin-top: 26px;
+  border: none;
+  border-radius: 11px;
+  background: #315de8;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.risk-analyze-button:hover:not(:disabled) {
+  background: #2348c5;
+  transform: translateY(-1px);
+}
+
+.risk-analyze-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.risk-error {
+  padding: 12px 14px;
+  margin: 20px 0 0;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.risk-results {
+  animation: risk-appear 0.3s ease-out;
+}
+
+@keyframes risk-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.risk-status {
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.risk-status-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.risk-status-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.risk-status-high,
+.risk-status-unknown {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.risk-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.risk-metric-card {
+  min-width: 0;
+  padding: 20px 16px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 13px;
+  background: var(--card-bg, #ffffff);
+}
+
+.risk-metric-card span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.risk-metric-card strong {
+  overflow-wrap: anywhere;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.risk-message-card,
+.risk-recommendation-card {
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 13px;
+  background: var(--card-bg, #ffffff);
+}
+
+.risk-message-card p,
+.risk-recommendation-card p {
+  margin: 0;
+  color: var(--text-secondary, #475569);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.risk-message-low {
+  border-left: 4px solid #16a34a;
+}
+
+.risk-message-medium {
+  border-left: 4px solid #d97706;
+}
+
+.risk-message-high,
+.risk-message-unknown {
+  border-left: 4px solid #dc2626;
+}
+
+.risk-message-card .risk-alert {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+.risk-journey-card {
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 13px;
+}
+
+.risk-journey-card h3 {
+  margin-bottom: 22px;
+}
+
+.risk-journey-leg {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.risk-leg-dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border: 3px solid #315de8;
+  border-radius: 50%;
+}
+
+.risk-leg-dot-second {
+  border-color: #16a34a;
+}
+
+.risk-journey-leg strong {
+  font-size: 14px;
+}
+
+.risk-journey-leg p {
+  margin: 6px 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.risk-journey-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 14px 16px;
+  margin: 15px 0 15px 5px;
+  border-left: 2px dashed #94a3b8;
+  background: var(--muted-bg, #f8fafc);
+  color: var(--text-secondary, #475569);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.risk-recommendation-card {
+  margin-bottom: 0;
+  border-left: 4px solid #315de8;
+}
+
+@media (max-width: 900px) {
+  .risk-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .risk-page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .risk-page {
+    padding: 12px;
+  }
+
+  .risk-hero,
+  .risk-panel,
+  .risk-results {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .risk-hero-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    font-size: 30px;
+  }
+
+  .risk-form-grid,
+  .risk-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .risk-metric-card strong {
+    font-size: 22px;
+  }
+
+  .risk-checkboxes {
+    flex-direction: column;
+  }
+
+  .risk-checkboxes label {
+    width: auto;
+  }
+}
