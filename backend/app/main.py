@@ -18,6 +18,7 @@ from app.routes.trains import router as trains_router
 from app.routes.weather import router as weather_router
 from app.services.monitoring_service import monitoring_worker
 from app.services.notification_service import initialize_notification_database
+from app.routes.assistant import router as assistant_router
 
 # ==================================================
 # LOGGING
@@ -250,6 +251,7 @@ def database_status():
 app.include_router(trains_router)
 app.include_router(risk_router)
 app.include_router(alternatives_router)
+app.include_router(assistant_router)
 
 if settings.DATABASE_MODE == "sqlite":
     app.include_router(journeys_router)

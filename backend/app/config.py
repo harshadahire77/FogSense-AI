@@ -111,7 +111,7 @@ class Settings(BaseSettings):
     # MACHINE LEARNING CONFIGURATION
     # ==============================================
 
-    ML_ENABLED: bool = False
+    ML_ENABLED: bool = True
 
     # ==============================================
     # AUTOMATIC MONITORING CONFIGURATION

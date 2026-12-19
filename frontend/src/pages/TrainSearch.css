@@ -1,0 +1,370 @@
+
+.train-search-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  color: var(--text-primary, #e8edf7);
+}
+
+.train-search-heading {
+  margin-bottom: 28px;
+}
+
+.train-search-eyebrow {
+  color: #61a5fa;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.train-search-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+}
+
+.train-search-heading p,
+.train-search-panel-title p,
+.train-results-heading p {
+  margin: 0;
+  color: var(--text-secondary, #9aa8bd);
+  line-height: 1.6;
+}
+
+.train-search-panel,
+.train-result-card,
+.train-search-empty {
+  border: 1px solid var(--border-color, #26364c);
+  border-radius: 18px;
+  background: var(--card-bg, #111d30);
+}
+
+.train-search-panel {
+  padding: 26px;
+}
+
+.train-search-panel-title,
+.train-results-heading,
+.train-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.train-search-panel-title h2,
+.train-results-heading h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.train-search-icon {
+  font-size: 32px;
+}
+
+.train-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.train-search-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.train-search-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #34445d);
+  border-radius: 10px;
+  background: var(--input-bg, #0b1525);
+  color: var(--text-primary, #e8edf7);
+  font: inherit;
+}
+
+.train-search-form select:focus {
+  outline: 2px solid #4d8df7;
+  outline-offset: 2px;
+}
+
+.train-swap-button,
+.train-search-submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.train-swap-button {
+  background: var(--input-bg, #0b1525);
+  color: #8bb9ff;
+  font-size: 25px;
+}
+
+.train-search-submit {
+  padding: 0 20px;
+  background: #3978ed;
+  color: white;
+  white-space: nowrap;
+}
+
+.train-search-submit:hover {
+  background: #2865d2;
+}
+
+.train-search-submit:disabled,
+.train-swap-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.train-search-info {
+  margin: 18px 0 0;
+  color: var(--text-secondary, #9aa8bd);
+  font-size: 14px;
+}
+
+.train-search-error {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e46b6b;
+  border-radius: 12px;
+  background: #481f2a;
+  color: #ffe5e8;
+}
+
+.train-search-error p {
+  overflow-wrap: anywhere;
+}
+
+.train-search-error button {
+  padding: 8px 12px;
+  border: 1px solid #f0a0a8;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.train-search-results {
+  margin-top: 34px;
+}
+
+.train-results-heading {
+  margin-bottom: 18px;
+}
+
+.train-results-count {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #183765;
+  color: #a9ccff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.train-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.train-result-card {
+  min-width: 0;
+  padding: 20px;
+}
+
+.train-card-symbol {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #1c3454;
+  font-size: 23px;
+}
+
+.train-card-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.train-card-name h3 {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+
+.train-card-name p {
+  margin: 0;
+  color: var(--text-secondary, #9aa8bd);
+  font-size: 12px;
+}
+
+.train-status {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #173e35;
+  color: #8ce2bd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.train-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.train-route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.train-route-end {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.train-route-time {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.train-route-point strong {
+  font-size: 14px;
+}
+
+.train-route-point small {
+  color: var(--text-secondary, #9aa8bd);
+  font-size: 11px;
+}
+
+.train-route-line {
+  color: #5d9aff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.train-card-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color, #26364c);
+  color: var(--text-secondary, #9aa8bd);
+  font-size: 12px;
+}
+
+.train-delay-warning {
+  color: #ffb86c;
+}
+
+.train-delay-normal {
+  color: #8ce2bd;
+}
+
+.train-search-empty {
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.train-search-empty h3 {
+  margin: 12px 0 6px;
+}
+
+.train-search-empty p {
+  color: var(--text-secondary, #9aa8bd);
+}
+
+.train-empty-icon {
+  font-size: 36px;
+}
+
+.train-search-spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #34445d;
+  border-top-color: #61a5fa;
+  border-radius: 50%;
+  animation: train-search-spin 0.8s linear infinite;
+}
+
+@keyframes train-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .train-search-form {
+    grid-template-columns: 1fr 42px 1fr;
+  }
+
+  .train-search-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .train-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .train-search-page {
+    padding: 24px 14px 36px;
+  }
+
+  .train-search-panel {
+    padding: 18px 14px;
+  }
+
+  .train-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .train-swap-button {
+    width: 48px;
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .train-search-submit {
+    grid-column: auto;
+  }
+
+  .train-card-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .train-route {
+    gap: 7px;
+  }
+
+  .train-route-time {
+    font-size: 16px;
+  }
+
+  .train-route-line {
+    font-size: 10px;
+  }
+}

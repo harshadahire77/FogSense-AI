@@ -22,15 +22,15 @@
             "r2": 0.9544
         },
         "XGBoost": {
-            "mae": 7.7471,
-            "rmse": 9.7447,
+            "mae": 7.7207,
+            "rmse": 9.7402,
             "r2": 0.9583
         }
     },
     "test_metrics": {
-        "mae": 7.4861,
-        "rmse": 9.3532,
-        "r2": 0.9625
+        "mae": 7.5243,
+        "rmse": 9.3972,
+        "r2": 0.9621
     },
     "baseline_metrics": {
         "mae": 11.3757,
@@ -38,15 +38,15 @@
         "r2": 0.9055
     },
     "feature_importance": {
-        "current_delay": 0.797648,
-        "previous_delay": 0.157121,
-        "temperature": 0.002453,
-        "humidity": 0.004325,
-        "visibility": 0.019448,
-        "wind_speed": 0.002509,
-        "remaining_distance": 0.0055,
-        "hour": 0.005686,
-        "historical_delay": 0.00531
+        "current_delay": 0.79643,
+        "previous_delay": 0.1573,
+        "temperature": 0.002526,
+        "humidity": 0.004266,
+        "visibility": 0.020257,
+        "wind_speed": 0.002553,
+        "remaining_distance": 0.005624,
+        "hour": 0.005785,
+        "historical_delay": 0.00526
     },
-    "trained_at": "2026-12-17T14:20:12.592485+00:00"
+    "trained_at": "2026-12-19T08:33:20.912988+00:00"
 }
