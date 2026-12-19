@@ -1,5 +1,5 @@
-﻿
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import type { FormEvent } from 'react'
 
 import {
@@ -39,6 +39,7 @@ function timeLabel(value?: string): string {
 }
 
 export default function JourneyPlanner() {
+const navigate = useNavigate()
   const [stations, setStations] = useState<Station[]>([])
   const [source, setSource] = useState('PUNE')
   const [transfer, setTransfer] = useState('CSMT')
@@ -576,12 +577,28 @@ export default function JourneyPlanner() {
             not live railway data.
           </p>
 
-          <a
-            className="journey-secondary-button journey-link-button"
-            href="/alternatives"
-          >
-            Search Alternative Trains
-          </a>
+         <button
+  type="button"
+  className="journey-secondary-button journey-link-button"
+  onClick={() => {
+    sessionStorage.setItem(
+      'fogsense-alternative-request',
+      JSON.stringify({
+        first_train: firstId,
+        second_train: secondId,
+        journey_date: date,
+        second_train_date: secondTrainDate,
+        luggage,
+        elderly,
+        wheelchair,
+        search_next_day: true,
+      }),
+    )
+    navigate('/alternatives')
+  }}
+>
+  Search Alternative Trains
+</button>
         </section>
       )}
     </main>
